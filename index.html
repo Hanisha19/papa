@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Wonderful Papa</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* 3D Container Setup */
+    .card-container {
+      perspective: 1000px;
+      width: 320px;
+      height: 440px;
+      cursor: pointer;
+    }
+
+    .card-flipper {
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Flip Trigger on Hover & Active Tap */
+    .card-container:hover .card-flipper,
+    .card-container.flip .card-flipper {
+      transform: rotateY(180deg);
+    }
+
+    /* Card Sides Styling */
+    .front, .back {
+      backface-visibility: hidden;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      padding: 25px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Front Side */
+    .front {
+      background: linear-gradient(45deg, #1e3c72, #2a5298);
+      color: #ffffff;
+      transform: rotateY(0deg);
+      z-index: 2;
+    }
+
+    .front h2 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .front p {
+      font-size: 0.95em;
+      opacity: 0.8;
+      margin-top: 20px;
+    }
+
+    .heart-icon {
+      font-size: 50px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    /* Back Side */
+    .back {
+      background-color: #ffffff;
+      color: #333333;
+      transform: rotateY(180deg);
+      border: 2px solid #2a5298;
+    }
+
+    .back h3 {
+      color: #1e3c72;
+      margin-bottom: 15px;
+      font-size: 1.5em;
+    }
+
+    .poem {
+      font-style: italic;
+      line-height: 1.6;
+      font-size: 0.95em;
+      color: #444444;
+    }
+
+    .poem p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container" onclick="this.classList.toggle('flip');">
+    <div class="card-flipper">
+      
+      <!-- Front Side -->
+      <div class="front">
+        <div class="heart-icon">❤️</div>
+        <h2>For My Papa</h2>
+        <p>Hover or tap to reveal a message!</p>
+      </div>
+
+      <!-- Back Side (Poem) -->
+      <div class="back">
+        <h3>To My Dear Papa</h3>
+        <div class="poem">
+          <p>A guiding light, a steady hand,<br>
+          The best support in all the land.</p>
+
+          <p>With wisdom shared and quiet grace,<br>
+          You make the world a safer place.</p>
+
+          <p>Thank you for all the love you show,<br>
+          More than you will ever know.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
